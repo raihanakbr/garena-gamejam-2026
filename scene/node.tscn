@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://cpmnp4nqidmlx"]
+
+[ext_resource type="WhisperResource" uid="uid://cp58sfttw1t7b" path="res://addons/godot_whisper/models/gglm-tiny.en.bin" id="1_cg5qo"]
+[ext_resource type="Script" uid="uid://nq7nbgww1y12" path="res://addons/godot_whisper/capture_stream_to_text.gd" id="1_ev4ex"]
+[ext_resource type="Script" uid="uid://b1nfaip1oyi2f" path="res://scene/script.gd" id="1_ogj85"]
+[ext_resource type="Script" uid="uid://meg1extdei0t" path="res://addons/godot_whisper/label_transcribe.gd" id="4_4dvd5"]
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_ogj85"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ogj85")
+
+[node name="SpeechToText" type="SpeechToText" parent="."]
+language_model = ExtResource("1_cg5qo")
+script = ExtResource("1_ev4ex")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamMicrophone_ogj85")
+autoplay = true
+bus = &"Capture"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("4_4dvd5")
+
+[connection signal="transcribed_msg" from="SpeechToText" to="RichTextLabel" method="_on_speech_to_text_transcribed_msg"]
